@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/desktop.jpg" alt="Sidekick chat panel and plan next to the Weather app on a Mac desktop" width="860">
+  <img src="docs/screenshots/hero.png" alt="Sidekick demo banner: a chat panel with a plan to open Notes and type a short note, on a dark gradient background" width="860">
 </p>
 
 Sidekick is MIT licensed. It is local-first: the AI models run on your Mac. No account. No subscription. No paid API. It is not made by or connected to OpenAI.
@@ -42,17 +42,19 @@ Sidekick is MIT licensed. It is local-first: the AI models run on your Mac. No a
 
 ## Screenshots
 
+All images on this page use Sidekick's built-in demo mode, on a made-up desktop. They show no real screen.
+
 **Chat panel.** Ask in plain words. Sidekick shows its plan, then marks each step as it runs.
 
 <p align="center">
-  <img src="docs/screenshots/main-window.png" alt="Sidekick chat panel with a plan open the Weather app, check the 7-day forecast tab, select this week's dates, and check the forecast for rain" width="380">
+  <img src="docs/screenshots/chat-panel.png" alt="Sidekick demo chat panel with a plan to open Notes, create a new note and type a short note" width="380">
 </p>
 
 **Floating icon.** Hold it to talk. While a task runs, the pill shows the current step and a stop button. When it ends, it shows the result.
 
-| Listening | Working | Stopped |
+| Listening | Working | Done |
 |---|---|---|
-| <img src="docs/screenshots/bar-listening.png" alt="Listening pill under the Sidekick icon with a stop button" width="220"> | <img src="docs/screenshots/bar-working.png" alt="Working 1/4 pill under the Sidekick icon with a stop button" width="180"> | <img src="docs/screenshots/bar-stopped.png" alt="Stopped pill under the Sidekick icon" width="220"> |
+| <img src="docs/screenshots/bar-listening.png" alt="Listening pill under the Sidekick icon with a stop button" width="210"> | <img src="docs/screenshots/bar-working.png" alt="Working 2/3 pill under the Sidekick icon with a stop button" width="210"> | <img src="docs/screenshots/bar-done.png" alt="Sidekick reply pill under the icon: Opened Notes and typed the note. Notes saves it automatically." width="210"> |
 
 ## Install (one command)
 
