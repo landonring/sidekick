@@ -1,0 +1,2 @@
+# Test-only packages for CI and local checks.
+pytest>=8.0

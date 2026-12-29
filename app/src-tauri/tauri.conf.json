@@ -1,0 +1,100 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Sidekick",
+  "version": "0.1.0",
+  "identifier": "app.sidekick.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "url": "index.html?win=main",
+        "title": "Sidekick",
+        "width": 430,
+        "height": 760,
+        "minWidth": 360,
+        "minHeight": 520,
+        "resizable": true,
+        "fullscreen": false,
+        "transparent": false,
+        "decorations": true,
+        "alwaysOnTop": false,
+        "skipTaskbar": false,
+        "visible": true
+      },
+      {
+        "label": "bar",
+        "url": "index.html?win=bar",
+        "title": "Sidekick",
+        "width": 76,
+        "height": 80,
+        "resizable": false,
+        "transparent": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": true,
+        "shadow": false,
+        "focus": false,
+        "acceptFirstMouse": true
+      },
+      {
+        "label": "overlay",
+        "url": "index.html?win=overlay",
+        "title": "Sidekick Overlay",
+        "width": 1440,
+        "height": 900,
+        "resizable": false,
+        "transparent": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "visible": true,
+        "shadow": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../../engine/server.py": "engine/server.py",
+      "../../engine/backends.py": "engine/backends.py",
+      "../../engine/cloud.py": "engine/cloud.py",
+      "../../engine/models.py": "engine/models.py",
+      "../../engine/prompts.py": "engine/prompts.py",
+      "../../engine/risk.py": "engine/risk.py",
+      "../../engine/stt.py": "engine/stt.py",
+      "../../engine/tts.py": "engine/tts.py",
+      "../../engine/bootstrap.py": "engine/bootstrap.py",
+      "../../engine/requirements.txt": "engine/requirements.txt",
+      "../../engine/requirements-stt.txt": "engine/requirements-stt.txt",
+      "../../engine/requirements-tts.txt": "engine/requirements-tts.txt",
+      "../../engine/requirements-optional.txt": "engine/requirements-optional.txt",
+      "../../engine/README.md": "engine/README.md"
+    },
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "signingIdentity": "-",
+      "hardenedRuntime": false,
+      "entitlements": "Entitlements.plist"
+    }
+  }
+}

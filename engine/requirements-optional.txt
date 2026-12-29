@@ -1,0 +1,6 @@
+# Optional extras. Install only what your Mac supports.
+# Apple Silicon only: in-process vision models with MLX.
+# mlx-vlm>=0.3
+# Apple Silicon or CPU: local speech-to-text.
+# faster-whisper>=1.0
+# mlx-whisper>=0.4   (Apple Silicon only)

@@ -1,0 +1,8 @@
+# Local speech-to-text for hold-to-talk voice input.
+# Installed by bootstrap.py into the engine venv on the next launch. If this
+# install fails (for example offline), the base app still runs and voice stays
+# off with a clear message in the bar.
+faster-whisper>=1.0
+# faster-whisper 1.2.1 passes metadata_errors to av.open(), which av 19 removed.
+# Pin av 16.x, which is tested on Intel and Apple Silicon.
+av>=12,<17

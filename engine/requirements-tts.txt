@@ -1,0 +1,7 @@
+# Local text-to-speech for spoken replies: Kokoro (Apache 2.0) with ONNX Runtime.
+# Installed by bootstrap.py into the engine venv on the next launch. If this
+# install fails (for example offline), the base app still runs and spoken
+# replies stay off with a clear message in Settings > Voice.
+# Kokoro runs on the CPU, so no GPU is needed. The ONNX model and voices files
+# are downloaded once, only when missing, into models/kokoro/.
+kokoro-onnx>=0.7.0
