@@ -1,6 +1,25 @@
-# Sidekick
+<p align="center">
+  <img src="app/src-tauri/icons/icon.png" alt="Sidekick app icon" width="128">
+</p>
 
-**A free, open-source computer-use agent for macOS.** You tell it what to do, by typing or by speaking. It sees your screen, then clicks, types and scrolls for you, while you watch and steer.
+<h1 align="center">Sidekick</h1>
+
+<p align="center">
+  <a href="https://github.com/landonring/sidekick/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/landonring/sidekick?style=for-the-badge&color=2ea44f"></a>
+  <img alt="macOS 13 or later" src="https://img.shields.io/badge/macOS-13%2B-1f6feb?style=for-the-badge">
+  <img alt="Intel and Apple Silicon" src="https://img.shields.io/badge/Intel_%2B_Apple_Silicon-8b949e?style=for-the-badge">
+  <img alt="Local-first" src="https://img.shields.io/badge/local-first-0f766e?style=for-the-badge">
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3ddc97?style=for-the-badge">
+</p>
+
+<p align="center">
+  <b>A free, open-source computer-use agent for macOS.</b><br>
+  You tell it what to do, by typing or by speaking. It sees your screen, then clicks, types and scrolls for you, while you watch and steer.
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/desktop.jpg" alt="Sidekick chat panel and plan next to the Weather app on a Mac desktop" width="860">
+</p>
 
 Sidekick is MIT licensed. It is local-first: the AI models run on your Mac. No account. No subscription. No paid API. It is not made by or connected to OpenAI.
 
@@ -21,9 +40,19 @@ Sidekick is MIT licensed. It is local-first: the AI models run on your Mac. No a
 - **Browser tabs.** With the optional Chrome extension, it can list, open, switch, read and close tabs. Without it, it controls Chrome like any other app.
 - **Safety gate.** Risky actions need your OK. Safe actions run on their own.
 
-## Screenshot
+## Screenshots
 
-_Placeholder: a screenshot of the floating Sidekick icon and chat panel will be added here after the first signed-off release build._
+**Chat panel.** Ask in plain words. Sidekick shows its plan, then marks each step as it runs.
+
+<p align="center">
+  <img src="docs/screenshots/main-window.png" alt="Sidekick chat panel with a plan open the Weather app, check the 7-day forecast tab, select this week's dates, and check the forecast for rain" width="380">
+</p>
+
+**Floating icon.** Hold it to talk. While a task runs, the pill shows the current step and a stop button. When it ends, it shows the result.
+
+| Listening | Working | Stopped |
+|---|---|---|
+| <img src="docs/screenshots/bar-listening.png" alt="Listening pill under the Sidekick icon with a stop button" width="220"> | <img src="docs/screenshots/bar-working.png" alt="Working 1/4 pill under the Sidekick icon with a stop button" width="180"> | <img src="docs/screenshots/bar-stopped.png" alt="Stopped pill under the Sidekick icon" width="220"> |
 
 ## Install (one command)
 
