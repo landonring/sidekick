@@ -42,7 +42,7 @@ Sidekick is MIT licensed. It is local-first: the AI models run on your Mac. No a
 
 ## Screenshots
 
-All images on this page use Sidekick's built-in demo mode, on a made-up desktop. They show no real screen.
+All screenshots below use Sidekick's built-in demo mode. They show a made-up desktop, not a real screen.
 
 **Chat panel.** Ask in plain words. Sidekick shows its plan, then marks each step as it runs.
 
