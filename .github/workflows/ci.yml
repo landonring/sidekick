@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  engine:
+    name: Engine tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install engine dependencies
+        run: |
+          if [ -f engine/requirements.txt ]; then
+            python -m pip install --upgrade pip
+            pip install -r engine/requirements.txt
+            if [ -f engine/requirements-dev.txt ]; then pip install -r engine/requirements-dev.txt; fi
+          fi
+      - name: Run engine tests (mock mode)
+        env:
+          SIDEKICK_MOCK: "1"
+          SIDEKICK_ALLOW_MOCK: "1"
+        run: |
+          if [ -d engine/tests ]; then
+            python -m pytest -q engine/tests
+          else
+            echo "No engine tests found."
+          fi
+
+  frontend:
+    name: Frontend typecheck and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install app dependencies
+        working-directory: app
+        run: npm ci
+      - name: Build UI
+        working-directory: app
+        run: npm run build
+
+  rust:
+    name: Rust check (macOS)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
+      - name: Prepare placeholder frontend dist
+        run: mkdir -p app/dist && echo '<!doctype html><html><body></body></html>' > app/dist/index.html
+      - name: Cargo check
+        working-directory: app/src-tauri
+        run: cargo check --all-targets

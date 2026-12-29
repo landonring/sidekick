@@ -1,0 +1,81 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Sidekick (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Apple Silicon runner.
+          - runner: macos-14
+            arch: aarch64
+          # Intel runner. If GitHub stops offering this label, use macos-15-intel.
+          - runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
+
+      - name: Install app dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Build app (unsigned)
+        working-directory: app
+        run: npx tauri build --bundles app
+
+      - name: Package release files
+        run: |
+          VERSION="${{ github.ref_type == 'tag' && github.ref_name || '0.1.0' }}"
+          VERSION="${VERSION#v}"
+          sh scripts/package.sh "$VERSION"
+
+      - name: Upload build artifacts (manual runs)
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sidekick-${{ matrix.arch }}
+          path: dist-artifacts/*
+
+      - name: Publish GitHub Release (tag runs)
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist-artifacts/*
+          body: |
+            Sidekick ${{ github.ref_name }} (unsigned build, MIT license).
+
+            Install with one command:
+            ```
+            curl -fsSL https://raw.githubusercontent.com/landonring/sidekick/main/install.sh | sh
+            ```
+
+            Or download the file for your Mac below:
+            - `Sidekick_*_aarch64.app.zip` or `.dmg` for Apple Silicon
+            - `Sidekick_*_x64.app.zip` or `.dmg` for Intel
+
+            The app is not notarized (no Apple Developer account). The installer
+            removes the quarantine flag. If you open the app by hand, right-click
+            Sidekick.app and choose Open the first time.
